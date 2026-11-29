@@ -1,300 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REHP — Unofficial</title>
+<title>REHP Community</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600;700&display=swap');
-:root{--bg:#080611;--panel:#120d21;--purple:#a855f7;--blue:#38bdf8;--text:#eee9ff;--muted:#a69abf}
+:root{
+  --bg:#111216;--surface:#19191f;--surface2:#202027;
+  --line:#303039;--text:#ecebf0;--muted:#9897a2;
+  --accent:#b5a3dc;--accent2:#d5c9ef;
+}
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);background:radial-gradient(ellipse at 10% 0%,#38115c66,transparent 38%),radial-gradient(ellipse at 90% 20%,#082f6350,transparent 35%),radial-gradient(ellipse at 50% 100%,#5b21b650,transparent 40%),var(--bg);font-family:Rajdhani,sans-serif;font-size:18px;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#c084fc44 1px,transparent 1px);background-size:38px 38px;opacity:.3}
-header{position:sticky;top:0;z-index:20;padding:18px 5%;border-bottom:1px solid #a855f744;background:#090616dd;backdrop-filter:blur(15px)}
-.header{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:3px;font-size:24px;text-shadow:0 0 16px #a855f7}
-.logo span{color:#c084fc}
-nav,.listtabs{display:flex;gap:8px;flex-wrap:wrap}
-button{cursor:pointer;font-family:Orbitron,sans-serif;transition:.2s}
-nav button,.btn,.listtabs button{background:#170e2c;border:1px solid #6339a0;color:#e9d5ff;padding:10px 15px;border-radius:9px;font-size:11px;letter-spacing:1px}
-nav button:hover,nav button.active,.btn:hover,.listtabs button:hover,.listtabs button.active{background:linear-gradient(120deg,#6d28d9,#9333ea,#2563eb);box-shadow:0 0 20px #9333ea77;transform:translateY(-1px)}
-main{max-width:1200px;margin:auto;padding:30px 5% 80px}
-.page{display:none;animation:fade .3s}.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{position:relative;overflow:hidden;border:1px solid #8745c966;border-radius:20px;padding:50px 30px;background:linear-gradient(135deg,#1d103b,#100b25 45%,#071a35);box-shadow:0 0 35px #7c3aed20,inset 0 0 30px #a855f710}
-.hero:after{content:"";position:absolute;width:280px;height:280px;right:-60px;top:-100px;border-radius:50%;border:2px solid #a855f755;box-shadow:0 0 55px #9333ea44;pointer-events:none}
-.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(30px,6vw,62px);margin:0 0 14px;background:linear-gradient(90deg,#fff,#d8b4fe,#67e8f9);background-clip:text;color:transparent}
-.hero p{max-width:680px;color:#c9b8e8;font-size:21px;line-height:1.5}
-.title{font-family:Orbitron,sans-serif;font-size:24px;margin:30px 0 18px;text-shadow:0 0 12px #9333ea66}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:linear-gradient(145deg,#17102b,#0c0a19);border:1px solid #422967;border-radius:14px;padding:19px;position:relative;overflow:hidden;box-shadow:0 5px 20px #0005;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#a855f7;box-shadow:0 0 22px #9333ea33}
-.card h3{margin:0 0 8px;font-family:Orbitron,sans-serif;font-size:15px}
-.card p{margin:5px 0;color:var(--muted)}
-.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;background:#24143e;border:1px solid #593787;color:#d8b4fe;margin:3px 3px 3px 0}
-.badge.variant{background:#153044;border-color:#38bdf8;color:#7dd3fc}
-.badge.base{background:#201c30;border-color:#65547d;color:#c4b5fd}
-.badge.weather{background:#10263a;border-color:#25618c;color:#7dd3fc}
-.badge.tier{background:#29153c;border-color:#8143a8;color:#e9d5ff}
-.badge.tie{background:#42251a;border-color:#a16207;color:#fde68a}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-input,select{background:#0c0919;color:white;border:1px solid #593787;border-radius:9px;padding:11px 13px;font-family:Rajdhani,sans-serif;font-size:18px;outline:none}
-input:focus,select:focus{border-color:#c084fc;box-shadow:0 0 12px #9333ea55}
-input[type=search]{flex:1;min-width:180px}
-.note{padding:14px 17px;background:#151025;border:1px solid #51337b;border-radius:10px;color:#bba9d8;margin:14px 0}
-.coin-list{display:grid;gap:10px}
-.coin{display:grid;grid-template-columns:55px 1fr auto;gap:12px;align-items:center;padding:14px 17px;border:1px solid #34234f;border-radius:12px;background:linear-gradient(100deg,#151024,#0b0a18);transition:.2s}
-.coin:hover{border-color:#a855f7;box-shadow:0 0 18px #9333ea25;transform:translateX(2px)}
-.rank{font-family:Orbitron,sans-serif;color:#c084fc;font-size:12px;text-align:center}
-.coin-name{font-weight:700;font-size:21px}
-.detail{color:#a99ac4;font-size:16px;margin-top:3px}
-.odds{font-family:Orbitron,sans-serif;color:#c4b5fd;text-align:right;font-size:13px}
-.table{width:100%;border-collapse:collapse;background:#100d20;border-radius:12px;overflow:hidden}
-.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid #30204a}
-.table th{font-family:Orbitron,sans-serif;color:#d8b4fe;font-size:12px}
-.table tr:hover td{background:#211434}
-.checkrow{display:flex;align-items:center;gap:12px;background:#110d20;border:1px solid #392452;padding:13px;border-radius:10px;margin:8px 0}
-.checkrow input{width:20px;height:20px;accent-color:#a855f7}
-.checkrow label{flex:1}
-.progress{height:9px;background:#211536;border-radius:10px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:linear-gradient(90deg,#9333ea,#38bdf8);width:0%;transition:.3s}
-.faq{border:1px solid #432865;border-radius:12px;background:#110d20;margin:10px 0}
-.faq summary{cursor:pointer;padding:17px;font-weight:700;font-size:20px;color:#e9d5ff}
-.faq p{padding:0 17px 16px;margin:0;color:#b6a5d0;line-height:1.5}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #51337b;border-radius:12px}
-.footer{text-align:center;color:#74658d;border-top:1px solid #241738;padding:30px;margin-top:50px}
-.small{font-size:14px;color:var(--muted)}
-@media(max-width:650px){header{padding:15px 4%}.header{justify-content:center}.logo{width:100%;text-align:center}main{padding:20px 4%}.hero{padding:35px 20px}nav button,.listtabs button{padding:9px 11px}.coin{grid-template-columns:43px 1fr}.odds{grid-column:2;text-align:left}.coin-name{font-size:18px}}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+line-height:1.55}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1120px;margin:auto;padding:0 26px}
+header{border-bottom:1px solid var(--line);background:#111216}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:14px;font-weight:750;letter-spacing:.13em}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:8px}
+.navlinks button{border:0;background:none;color:var(--muted);padding:9px 13px;border-radius:7px;font-size:13px}
+.navlinks button:hover,.navlinks button.active{background:var(--surface2);color:var(--text)}
+main{min-height:75vh}
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{padding:90px 0 68px;max-width:760px}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.19em;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-.045em;margin:15px 0 20px;font-weight:750}
+h2{font-size:27px;letter-spacing:-.03em;margin:0}
+h3{font-size:16px;margin:0}
+p{color:var(--muted);margin:0}
+.hero p{font-size:16px;max-width:590px}
+.hero-actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:8px;font-size:13px}
+.btn.primary{background:#d1c3eb;color:#211b2b;border-color:#d1c3eb;font-weight:650}
+.btn:hover{filter:brightness(1.1)}
+.section{padding:34px 0 60px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}
+.section-head p{font-size:13px;margin-top:5px}
+.home-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:23px}
+.feature-panel{min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.panel .eyebrow{margin-bottom:10px}
+.panel p{font-size:13px;margin-top:8px}
+.panel-link{font-size:13px;color:var(--accent2);margin-top:18px;display:inline-block}
+.small-grid{display:grid;gap:15px}
+.small-panel{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.small-panel p{margin-top:3px}
+.arrow{color:var(--muted)}
+.page-top{padding:45px 0 28px}
+.page-top h1{font-size:42px;margin:8px 0}
+.page-top p{max-width:650px;font-size:14px}
+.list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.list-card{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:20px;transition:border .15s,transform .15s}
+.list-card:hover{border-color:#56505f;transform:translateY(-2px)}
+.list-card p{font-size:13px;margin-top:7px}
+.list-card .meta{margin-top:17px;color:#777681;font-size:11px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;outline:none;min-width:220px}
+.toolbar input:focus{border-color:#777084}
+.list-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.coin-list{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.coin-row{display:grid;grid-template-columns:46px 1fr 100px 115px;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);background:var(--surface)}
+.coin-row:last-child{border-bottom:0}
+.rank{font-size:12px;color:#777681;font-variant-numeric:tabular-nums}
+.coin-name{font-size:13px;font-weight:600}
+.coin-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.odds{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.tag{font-size:10px;border:1px solid var(--line);padding:4px 7px;border-radius:5px;color:var(--muted);white-space:nowrap}
+.tag.variant{border-color:#514763;color:#c5b6e6}
+.tag.base{color:#92929c}
+.check{width:17px;height:17px;accent-color:var(--accent)}
+.row-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.guide{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.guide p{font-size:13px;margin-top:9px}
+details{border:1px solid var(--line);border-radius:9px;background:var(--surface);margin:9px 0}
+summary{padding:15px;cursor:pointer;font-size:13px;font-weight:600}
+details p{padding:0 15px 16px;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:40px}
+.footer{padding:23px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#777681;font-size:11px}
+@media(max-width:760px){
+ .shell{padding:0 17px}.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0;gap:10px}
+ .navlinks{gap:2px}.navlinks button{padding:8px 9px}
+ .hero{padding:62px 0 48px}.home-grid{grid-template-columns:1fr}
+ .list-grid{grid-template-columns:1fr 1fr}.coin-row{grid-template-columns:30px 1fr 95px}
+ .coin-row .tag{display:none}.guide-grid{grid-template-columns:1fr}
+}
+@media(max-width:460px){.list-grid{grid-template-columns:1fr}.navlinks button{font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="header">
- <div class="logo">REHP <span>✦</span> UNOFFICIAL</div>
- <nav>
-  <button class="active" data-page="home">HOME</button>
-  <button data-page="lists">LISTS</button>
-  <button data-page="faq">FAQ</button>
- </nav>
-</div></header>
-<main>
+<header>
+  <div class="shell nav">
+    <a class="brand" href="#" onclick="showPage('home')">REHP <span>COMMUNITY</span></a>
+    <nav class="navlinks">
+      <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+      <button data-page="lists" onclick="showPage('lists')">Lists</button>
+      <button data-page="guides" onclick="showPage('guides')">Guides</button>
+      <button data-page="faq" onclick="showPage('faq')">FAQ</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+<!-- HOME -->
 <section id="home" class="page active">
- <div class="hero">
-  <h1>RE: HEADS, PLEASE!</h1>
-  <p>A community hub for coin rarities, custom lists, variants, and collections.</p>
-  <button class="btn" onclick="showPage('lists')">✦ EXPLORE LISTS</button>
- </div>
- <h2 class="title">✧ YOUR HUB ✧</h2>
- <div class="grid">
-  <div class="card"><h3>✦ Coin Rarities</h3><p>Base coins and variants together, sorted by effective odds.</p></div>
-  <div class="card"><h3>✦ Custom Lists</h3><p>Expand the website by adding lists directly in index.html.</p></div>
-  <div class="card"><h3>✦ Browse</h3><p>Search and filter lists to find what you need.</p></div>
- </div>
- <div class="note">Unofficial fan-made website. Game information may change.</div>
+  <div class="hero">
+    <div class="eyebrow">Fan-made community resource</div>
+    <h1>RE: HEADS,<br>PLEASE!</h1>
+    <p>A community hub for lists, discoveries and useful resources. Explore what's been collected and find something worth chasing.</p>
+    <div class="hero-actions">
+      <button class="btn primary" onclick="showPage('lists')">Explore lists →</button>
+      <button class="btn" onclick="showPage('guides')">Browse guides</button>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head">
+      <div><h2>Explore</h2><p>A few places to get started.</p></div>
+    </div>
+    <div class="home-grid">
+      <div class="panel feature-panel">
+        <div>
+          <div class="eyebrow">Community lists</div>
+          <h2>Browse collections</h2>
+          <p>Rankings, coin collections, checklists and other player-made resources.</p>
+        </div>
+        <a class="panel-link" href="#" onclick="showPage('lists')">View all lists →</a>
+      </div>
+      <div class="small-grid">
+        <div class="panel small-panel">
+          <div><h3>Guides</h3><p>Helpful information.</p></div>
+          <a class="arrow" href="#" onclick="showPage('guides')">→</a>
+        </div>
+        <div class="panel small-panel">
+          <div><h3>FAQ</h3><p>Common questions.</p></div>
+          <a class="arrow" href="#" onclick="showPage('faq')">→</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- LISTS -->
 <section id="lists" class="page">
- <h1 class="title">✦ LIST DATABASE</h1>
- <div class="listtabs" id="listTabs"></div>
- <div class="toolbar">
-  <input type="search" id="search" placeholder="Search this list..." oninput="renderList()">
-  <select id="tierFilter" onchange="renderList()"><option value="all">All tiers</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Mythic</option><option>Godly</option></select>
-  <select id="weatherFilter" onchange="renderList()"><option value="all">All weather</option><option>Rainy</option><option>Foggy</option><option>Solar Eclipse</option><option>Thunderstorm</option><option>Full Moon</option><option>No Weather</option></select>
- </div>
- <div id="listInfo" class="note"></div>
- <div id="listContent"></div>
- <div id="checkProgress" class="card" style="display:none;margin-top:18px">
-  <div id="progressText" class="stat">0 / 0</div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <button class="btn" onclick="resetChecks()">RESET CHECKLIST</button>
- </div>
+  <div class="page-top">
+    <div class="eyebrow">Community resources</div>
+    <h1>Lists</h1>
+    <p>Browse collections and rankings. Select a list to view its entries and track your progress.</p>
+  </div>
+  <div id="listCards" class="list-grid"></div>
 </section>
 
-<section id="faq" class="page">
- <h1 class="title">✦ FAQ</h1>
- <details class="faq"><summary>What is REHP Unofficial?</summary><p>A fan-made hub for RE: Heads, Please! information and lists.</p></details>
- <details class="faq"><summary>What does 1 in X mean?</summary><p>The chance of obtaining an item. A higher number means rarer odds.</p></details>
- <details class="faq"><summary>Why are variants mixed with normal coins?</summary><p>All coins are ranked together. Variants have a clear VARIANT badge and show weather and effective odds.</p></details>
- <details class="faq"><summary>Are variant odds weather-adjusted?</summary><p>Yes. The variant odds listed are the effective chances after weather factors.</p></details>
- <details class="faq"><summary>How do I add a list?</summary><p>Edit the LISTS array in index.html and add another list object. The site automatically creates its tab.</p></details>
- <details class="faq"><summary>Is this official?</summary><p>No, it is an unofficial fan-made website.</p></details>
+<!-- LIST VIEW -->
+<section id="listview" class="page">
+  <div class="page-top">
+    <button class="btn" onclick="showPage('lists')" style="margin-bottom:20px">← All lists</button>
+    <div class="eyebrow" id="listEyebrow">Community list</div>
+    <h1 id="listHeading"></h1>
+    <p id="listDescription"></p>
+  </div>
+  <div class="toolbar">
+    <input id="listSearch" placeholder="Search entries..." oninput="renderEntries()">
+  </div>
+  <div id="listContent"></div>
 </section>
-<div class="footer">
- <div>REHP UNOFFICIAL ✦ Fan-made · Not affiliated with the official game</div>
- <div style="margin-top:9px;color:#a78bfa;font-size:13px">Credits: Made by Cliented</div>
-</div>
+
+<!-- GUIDES -->
+<section id="guides" class="page">
+  <div class="page-top">
+    <div class="eyebrow">Community information</div>
+    <h1>Guides</h1>
+    <p>Useful information and player resources.</p>
+  </div>
+  <div class="guide-grid" id="guideGrid"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="page">
+  <div class="page-top">
+    <div class="eyebrow">Help & information</div>
+    <h1>FAQ</h1>
+    <p>Questions about this community website.</p>
+  </div>
+  <div id="faqContent"></div>
+</section>
 </main>
 
+<footer>
+  <div class="shell footer">
+    <span>REHP Community · Unofficial fan-made website</span>
+    <span>Credits: Made by Cliented</span>
+  </div>
+</footer>
+
 <script>
-/* ======================================================
-   LISTS — ADD FUTURE LISTS HERE.
-   Coin Rarities is already populated.
-
-   Layouts: ranking, cards, table, checklist.
-====================================================== */
-const LISTS=[
+/* EDIT LISTS HERE — add, remove or change entries.
+   Types: "coins", "ranking", "checklist", "table"
+   Coin odds are listed as 1 in X.
+*/
+const LISTS = [
 {
- id:"rarities",
- name:"Coin Rarities",
- layout:"ranking",
- coinList:true,
+ id:"coins",title:"Coin Rarities",category:"Coins",type:"coins",
+ description:"Base coins and variants, ordered by rarity.",
  entries:[
- // BASE COINS
- {name:"Penny Coin",tier:"Common",odds:1,kind:"BASE"},
- {name:"Dalgona Coin",tier:"Common",odds:2,kind:"BASE"},
- {name:"Plush Coin",tier:"Common",odds:3,kind:"BASE"},
- {name:"Gear Coin",tier:"Uncommon",odds:5,kind:"BASE"},
- {name:"Slime Coin",tier:"Uncommon",odds:8,kind:"BASE"},
- {name:"Clover Coin",tier:"Uncommon",odds:10,kind:"BASE"},
- {name:"Skater Coin",tier:"Uncommon",odds:50,kind:"BASE"},
- {name:"Seaweed Coin",tier:"Rare",odds:100,kind:"BASE"},
- {name:"Friendship Coin",tier:"Rare",odds:200,kind:"BASE"},
- {name:"Graph Coin",tier:"Rare",odds:300,kind:"BASE"},
- {name:"Rhythm Coin",tier:"Rare",odds:400,kind:"BASE"},
- {name:"Dream Coin",tier:"Epic",odds:1500,kind:"BASE"},
- {name:"Zone Coin",tier:"Epic",odds:2000,kind:"BASE"},
- {name:"Leveling Coin",tier:"Epic",odds:3000,kind:"BASE"},
- {name:"Lock Coin",tier:"Legendary",odds:10000,kind:"BASE"},
- {name:"Black Rose Coin",tier:"Legendary",odds:15000,kind:"BASE"},
- {name:"Overdrive Coin",tier:"Legendary",odds:20000,kind:"BASE"},
- {name:"Calendar Coin",tier:"Mythic",odds:75000,kind:"BASE"},
- {name:"Gamblecore Coin",tier:"Mythic",odds:90000,kind:"BASE"},
- {name:"Glitchpop Coin",tier:"Mythic",odds:100000,kind:"BASE"},
- {name:"Kraken Coin",tier:"Godly",odds:300000,kind:"BASE"},
- {name:"Trinity Coin",tier:"Godly",odds:400000,kind:"BASE"},
- {name:"Chronos Coin",tier:"Godly",odds:600000,kind:"BASE"},
- {name:"Utopia Coin",tier:"Godly",odds:750000,kind:"BASE"},
-
- // VARIANTS — TRUE EFFECTIVE ODDS
- {name:"THE Kraken Coin",tier:"Godly",odds:33750000,kind:"VARIANT",weather:"Solar Eclipse",detail:"450k × Solar Eclipse"},
- {name:"Viral Utopia Coin",tier:"Godly",odds:7500000,kind:"VARIANT",weather:"Rainy",detail:"1M × Rainy"},
- {name:"Lunar Core Coin",tier:"Godly",odds:7000000,kind:"VARIANT",weather:"Full Moon",detail:"140k × Full Moon"},
- {name:"Moon Dial Coin",tier:"Godly",odds:5500000,kind:"VARIANT",weather:"Full Moon",detail:"110k × Full Moon"},
- {name:"Void Flower Coin",tier:"Godly",odds:1650000,kind:"VARIANT",weather:"Solar Eclipse",detail:"22k × Solar Eclipse"},
- {name:"Overcharged Coin",tier:"Legendary",odds:300000,kind:"VARIANT",weather:"Thunderstorm",detail:"30k × Thunderstorm"},
- {name:"Eaten Sun Coin",tier:"Mythic",odds:165000,kind:"VARIANT",weather:"Solar Eclipse",detail:"2.2k × Solar Eclipse"},
- {name:"Overgrown Rose Coin",tier:"Legendary",odds:165000,kind:"VARIANT",weather:"Rainy",detail:"22k × Rainy"},
- {name:"Red Rose Coin",tier:"Mythic",odds:110000,kind:"VARIANT",weather:"Foggy",detail:"22k × Foggy"},
- {name:"Vault Coin",tier:"Mythic",odds:75000,kind:"VARIANT",weather:"Foggy",detail:"15k × Foggy"},
- {name:"Unlucky Clover Coin",tier:"Epic",odds:6150,kind:"VARIANT",weather:"Solar Eclipse",detail:"82 × Solar Eclipse"},
- {name:"Static Rhythm Coin",tier:"Epic",odds:6000,kind:"VARIANT",weather:"Thunderstorm",detail:"600 × Thunderstorm"},
- {name:"Awakened Dream Coin",tier:"Mythic",odds:2200,kind:"VARIANT",weather:"No Weather",detail:"2.2k × No Weather"},
- {name:"Doubloon Coin",tier:"Rare",odds:1275,kind:"VARIANT",weather:"Rainy",detail:"170 × Rainy"},
- {name:"Titanic Clover Coin",tier:"Rare",odds:390,kind:"VARIANT",weather:"Rainy",detail:"52 × Rainy"},
- {name:"Suspicious Slime Coin",tier:"Rare",odds:125,kind:"VARIANT",weather:"Foggy",detail:"25 × Foggy"}
- ]
-}
-
-/* ADD MORE LISTS BELOW — separate each object with a comma.
-
-{
- id:"weather",
- name:"Weather",
- layout:"cards",
- entries:[
-  {name:"Rainy",detail:"Weather description"},
-  {name:"Solar Eclipse",detail:"Weather description"}
+  {name:"Penny Coin",odds:1,tier:"Common",kind:"BASE"},
+  {name:"Dalgona Coin",odds:2,tier:"Common",kind:"BASE"},
+  {name:"Plush Coin",odds:3,tier:"Common",kind:"BASE"},
+  {name:"Gear Coin",odds:5,tier:"Uncommon",kind:"BASE"},
+  {name:"Slime Coin",odds:8,tier:"Uncommon",kind:"BASE"},
+  {name:"Clover Coin",odds:10,tier:"Uncommon",kind:"BASE"},
+  {name:"Skater Coin",odds:50,tier:"Uncommon",kind:"BASE"},
+  {name:"Seaweed Coin",odds:100,tier:"Rare",kind:"BASE"},
+  {name:"Friendship Coin",odds:200,tier:"Rare",kind:"BASE"},
+  {name:"Graph Coin",odds:300,tier:"Rare",kind:"BASE"},
+  {name:"Rhythm Coin",odds:400,tier:"Rare",kind:"BASE"},
+  {name:"Dream Coin",odds:1500,tier:"Epic",kind:"BASE"},
+  {name:"Zone Coin",odds:2000,tier:"Epic",kind:"BASE"},
+  {name:"Leveling Coin",odds:3000,tier:"Epic",kind:"BASE"},
+  {name:"Lock Coin",odds:10000,tier:"Legendary",kind:"BASE"},
+  {name:"Black Rose Coin",odds:15000,tier:"Legendary",kind:"BASE"},
+  {name:"Overdrive Coin",odds:20000,tier:"Legendary",kind:"BASE"},
+  {name:"Calendar Coin",odds:75000,tier:"Mythic",kind:"BASE"},
+  {name:"Gamblecore Coin",odds:90000,tier:"Mythic",kind:"BASE"},
+  {name:"Glitchpop Coin",odds:100000,tier:"Mythic",kind:"BASE"},
+  {name:"Kraken Coin",odds:300000,tier:"Godly",kind:"BASE"},
+  {name:"Trinity Coin",odds:400000,tier:"Godly",kind:"BASE"},
+  {name:"Chronos Coin",odds:600000,tier:"Godly",kind:"BASE"},
+  {name:"Utopia Coin",odds:750000,tier:"Godly",kind:"BASE"},
+  {name:"Suspicious Slime Coin",odds:125,tier:"Rare",kind:"VARIANT",weather:"Foggy"},
+  {name:"Titanic Clover Coin",odds:390,tier:"Rare",kind:"VARIANT",weather:"Rainy"},
+  {name:"Unlucky Clover Coin",odds:6150,tier:"Epic",kind:"VARIANT",weather:"Solar Eclipse"},
+  {name:"Doubloon Coin",odds:1275,tier:"Rare",kind:"VARIANT",weather:"Rainy"},
+  {name:"Static Rhythm Coin",odds:6000,tier:"Epic",kind:"VARIANT",weather:"Thunderstorm"},
+  {name:"Awakened Dream Coin",odds:2200,tier:"Mythic",kind:"VARIANT",weather:"No Weather"},
+  {name:"Eaten Sun Coin",odds:165000,tier:"Mythic",kind:"VARIANT",weather:"Solar Eclipse"},
+  {name:"Vault Coin",odds:75000,tier:"Mythic",kind:"VARIANT",weather:"Foggy"},
+  {name:"Red Rose Coin",odds:110000,tier:"Mythic",kind:"VARIANT",weather:"Foggy"},
+  {name:"Overgrown Rose Coin",odds:165000,tier:"Legendary",kind:"VARIANT",weather:"Rainy"},
+  {name:"Void Flower Coin",odds:1650000,tier:"Godly",kind:"VARIANT",weather:"Solar Eclipse"},
+  {name:"Overcharged Coin",odds:300000,tier:"Legendary",kind:"VARIANT",weather:"Thunderstorm"},
+  {name:"Moon Dial Coin",odds:5500000,tier:"Godly",kind:"VARIANT",weather:"Full Moon"},
+  {name:"Lunar Core Coin",odds:7000000,tier:"Godly",kind:"VARIANT",weather:"Full Moon"},
+  {name:"THE Kraken Coin",odds:33750000,tier:"Godly",kind:"VARIANT",weather:"Solar Eclipse"},
+  {name:"Viral Utopia Coin",odds:7500000,tier:"Godly",kind:"VARIANT",weather:"Rainy"}
  ]
 },
-
 {
- id:"achievements",
- name:"Achievements",
- layout:"checklist",
+ id:"example",title:"Example List",category:"Community",type:"checklist",
+ description:"A template list you can replace with your own.",
  entries:[
-  {name:"First Achievement"},
-  {name:"Second Achievement"}
+  {name:"Entry One",detail:"Example description"},
+  {name:"Entry Two",detail:"Example description"},
+  {name:"Entry Three",detail:"Example description"}
  ]
 }
+/* ADD MORE LISTS HERE:
+{
+ id:"your-list",title:"Your List",category:"Community",type:"ranking",
+ description:"Description here.",
+ entries:[
+  {name:"First entry",detail:"Optional detail"},
+  {name:"Second entry",detail:"Optional detail"}
+ ]
+},
 */
 ];
 
-const checks=JSON.parse(localStorage.getItem("rehpChecks")||"{}");
-let activeList="rarities";
+const GUIDES=[
+ {title:"Using the lists",text:"Browse lists and use the search bar to find entries. Checklists save your progress in your browser."},
+ {title:"List contributions",text:"Community lists can be updated by editing the list data in this website's source code."},
+ {title:"About this website",text:"This is an unofficial fan-made community resource. It is not affiliated with the game's developers."}
+];
+const FAQ=[
+ {q:"Is this an official website?",a:"No. This is an unofficial fan-made community website."},
+ {q:"How does checklist saving work?",a:"Your checklist progress is saved locally in your browser. It is not shared between devices or accounts."},
+ {q:"How do I add a list?",a:"Lists are added in the LISTS array in the website source. Each list has a title, description, type and entries."},
+ {q:"Can I suggest corrections?",a:"This community resource may contain errors. Please verify information in-game."}
+];
+
+let currentList=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US");
+const key=id=>"rehp-check-"+id;
 
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("#"+id).classList.add("active");
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  window.scrollTo({top:0,behavior:"smooth"});
- if(id==="lists")renderTabs();
+ if(id==="lists")renderCards();
+ if(id==="guides")renderGuides();
+ if(id==="faq")renderFAQ();
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
-function renderTabs(){
- document.getElementById("listTabs").innerHTML=LISTS.map(l=>
-  `<button class="${l.id===activeList?"active":""}" onclick="selectList('${l.id}')">${esc(l.name)}</button>`
- ).join("");
+function renderCards(){
+ $("#listCards").innerHTML=LISTS.map(l=>`
+  <button class="list-card" style="text-align:left;color:inherit;width:100%" onclick="openList('${esc(l.id)}')">
+   <div class="eyebrow">${esc(l.category||"Community")}</div>
+   <h3>${esc(l.title)}</h3>
+   <p>${esc(l.description||"Community list")}</p>
+   <div class="meta">${l.entries.length} entries　·　${l.type}</div>
+  </button>`).join("");
 }
-function selectList(id){
- activeList=id;
- document.getElementById("search").value="";
- document.getElementById("tierFilter").value="all";
- document.getElementById("weatherFilter").value="all";
- renderTabs();renderList();
+function openList(id){
+ currentList=LISTS.find(l=>l.id===id);
+ if(!currentList)return;
+ $("#listHeading").textContent=currentList.title;
+ $("#listDescription").textContent=currentList.description||"";
+ $("#listSearch").value="";
+ renderEntries();
+ showPage("listview");
 }
-function getList(){return LISTS.find(l=>l.id===activeList)||LISTS[0]}
-function renderList(){
- const list=getList(),q=document.getElementById("search").value.toLowerCase();
- const tier=document.getElementById("tierFilter").value,weather=document.getElementById("weatherFilter").value;
- const isCoins=!!list.coinList;
- document.getElementById("tierFilter").style.display=isCoins?"":"none";
- document.getElementById("weatherFilter").style.display=isCoins?"":"none";
- document.getElementById("listInfo").textContent=isCoins?
- "Base coins and variants together · Ranked by actual effective odds · Variants clearly marked":
- `${list.name} · ${list.layout.toUpperCase()} VIEW`;
- let entries=list.entries.filter(e=>
-  (e.name||"").toLowerCase().includes(q)&&
-  (tier==="all"||e.tier===tier)&&
-  (weather==="all"||e.weather===weather)
- );
- if(isCoins)entries.sort((a,b)=>b.odds-a.odds);
- const box=document.getElementById("listContent");
- const progress=document.getElementById("checkProgress");
- progress.style.display=list.layout==="checklist"?"block":"none";
- if(!entries.length){box.innerHTML='<div class="empty">No matching entries.</div>';updateProgress(list);return}
- if(isCoins||list.layout==="ranking"){
-  let rank=0,lastOdds=null;
-  box.innerHTML='<div class="coin-list">'+entries.map((e,i)=>{
-   if(isCoins){if(e.odds!==lastOdds)rank=i+1;lastOdds=e.odds}
-   return coinRow(e,isCoins?rank:i+1,isCoins);
-  }).join("")+'</div>';
- }else if(list.layout==="cards"){
-  box.innerHTML='<div class="grid">'+entries.map(e=>`<div class="card"><h3>${esc(e.name)}</h3>${badges(e)}<p>${esc(e.detail||"")}</p></div>`).join("")+'</div>';
- }else if(list.layout==="table"){
-  box.innerHTML='<table class="table"><thead><tr><th>Name</th><th>Details</th><th>Tier</th></tr></thead><tbody>'+entries.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.detail||"")}</td><td>${esc(e.tier||"—")}</td></tr>`).join("")+'</tbody></table>';
- }else if(list.layout==="checklist"){
-  box.innerHTML=entries.map(e=>`<div class="checkrow"><input type="checkbox" ${checks[list.id+"-"+e.name]?"checked":""} onchange="toggleCheck('${list.id}','${esc(e.name)}',this.checked)"><label>${esc(e.name)} ${badges(e)}</label><span class="small">${esc(e.detail||"")}</span></div>`).join("");
+function renderEntries(){
+ if(!currentList)return;
+ let entries=[...currentList.entries];
+ if(currentList.type==="coins")entries.sort((a,b)=>b.odds-a.odds);
+ const q=$("#listSearch").value.toLowerCase();
+ entries=entries.filter(e=>(e.name+" "+(e.detail||"")+" "+(e.weather||"")+" "+(e.tier||"")).toLowerCase().includes(q));
+ if(currentList.type==="coins"){
+  $("#listContent").innerHTML=`<div class="list-title"><h3>Entries</h3><span class="tag">${entries.length} shown</span></div><div class="coin-list">${
+   entries.map((e,i)=>`<div class="coin-row">
+    <span class="rank">${i+1}</span>
+    <div><div class="coin-name">${esc(e.name)}</div><div class="coin-meta">${esc(e.tier)}${e.weather?" · "+esc(e.weather):""}</div></div>
+    <div class="odds">1 in ${fmt(e.odds)}</div>
+    <div class="row-right"><span class="tag ${e.kind==="VARIANT"?"variant":"base"}">${e.kind}</span></div>
+   </div>`).join("")}</div>`;
+ }else{
+  const checked=JSON.parse(localStorage.getItem(key(currentList.id))||"[]");
+  $("#listContent").innerHTML=`<div class="list-title"><h3>Entries</h3><span class="tag">${checked.length}/${currentList.entries.length} completed</span></div><div class="coin-list">${
+   entries.map((e,i)=>`<div class="coin-row" style="grid-template-columns:35px 1fr">
+    <input class="check" type="checkbox" ${checked.includes(e.name)?"checked":""} onchange="toggleCheck('${esc(e.name)}',this.checked)">
+    <div><div class="coin-name" ${checked.includes(e.name)?'style="opacity:.55;text-decoration:line-through"':''}>${esc(e.name)}</div>${e.detail?`<div class="coin-meta">${esc(e.detail)}</div>`:""}</div>
+   </div>`).join("")}</div>`;
  }
- updateProgress(list);
+ if(!entries.length)$("#listContent").innerHTML='<div class="empty">No entries found.</div>';
 }
-function coinRow(e,rank,isCoins){
- const tags=badges(e);
- const detail=isCoins&&e.kind==="VARIANT"?e.detail:(e.detail||"");
- const odds=isCoins?`1 in ${Number(e.odds).toLocaleString()}`:(e.odds||"");
- return `<div class="coin"><div class="rank">${rank}</div><div><div class="coin-name">${esc(e.name)}</div>${tags}<div class="detail">${esc(detail)}</div></div><div class="odds">${odds}</div></div>`;
+function toggleCheck(name,checked){
+ let arr=JSON.parse(localStorage.getItem(key(currentList.id))||"[]");
+ arr=checked?[...new Set([...arr,name])]:arr.filter(x=>x!==name);
+ localStorage.setItem(key(currentList.id),JSON.stringify(arr));
+ renderEntries();
 }
-function badges(e){
- let s="";
- if(e.kind==="VARIANT")s+='<span class="badge variant">VARIANT</span>';
- else if(e.kind==="BASE")s+='<span class="badge base">BASE</span>';
- if(e.tier)s+=`<span class="badge tier">${esc(e.tier)}</span>`;
- if(e.weather)s+=`<span class="badge weather">${esc(e.weather)}</span>`;
- return s;
+function renderGuides(){
+ $("#guideGrid").innerHTML=GUIDES.map(g=>`<article class="guide"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></article>`).join("");
 }
-function toggleCheck(listId,name,v){checks[listId+"-"+name]=v;localStorage.setItem("rehpChecks",JSON.stringify(checks));renderList()}
-function updateProgress(list){
- if(list.layout!=="checklist")return;
- const total=list.entries.length,done=list.entries.filter(e=>checks[list.id+"-"+e.name]).length;
- document.getElementById("progressText").textContent=`${done} / ${total} completed`;
- document.getElementById("progressBar").style.width=(total?done/total*100:0)+"%";
+function renderFAQ(){
+ $("#faqContent").innerHTML=FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 }
-function resetChecks(){
- if(!confirm("Reset checklist for this list?"))return;
- const list=getList();list.entries.forEach(e=>delete checks[list.id+"-"+e.name]);
- localStorage.setItem("rehpChecks",JSON.stringify(checks));renderList();
-}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-renderTabs();renderList();
+renderCards();renderGuides();renderFAQ();
 </script>
 </body>
 </html>
