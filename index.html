@@ -55,6 +55,8 @@ header{
 .navlinks button.active{
   background:var(--surface-hover);color:var(--text);
 }
+.navlinks button.best-coin{color:#e4c16c}
+.navlinks button.best-coin.active{background:#332b1d;color:#f0d58b}
 
 /* Pages */
 main{min-height:72vh}
@@ -155,6 +157,14 @@ p{color:var(--muted);margin:0}
 .content-toolbar input:focus{border-color:#716780}
 .content-count{color:var(--muted);font-size:12px}
 .collection-list{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.coin-ranking-note{margin:0 0 14px;padding:16px;border:1px solid #4b4532;border-radius:12px;background:linear-gradient(135deg,#211e17,#19191f);}
+.coin-ranking-note h3{margin:0 0 8px;font-size:15px;color:#f1d58a}
+.coin-ranking-note p{margin:0 0 10px;color:var(--text);font-size:13px;line-height:1.6}
+.coin-ranking-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.coin-ranking-stat{border:1px solid var(--border);background:#17171c;border-radius:8px;padding:10px;font-size:12px;color:var(--muted)}
+.coin-ranking-stat strong{display:block;color:var(--text);font-size:15px;margin-bottom:3px}
+@media(max-width:520px){.coin-ranking-stats{grid-template-columns:1fr}}
+
 .coin-row{
   display:grid;grid-template-columns:45px 1fr 125px 100px;
   align-items:center;gap:12px;
@@ -281,6 +291,7 @@ footer{border-top:1px solid var(--border);margin-top:45px}
     <p>A community space for collections, discoveries, rankings and writing. Explore what the community has put together.</p>
     <div class="hero-actions">
       <button class="btn primary" onclick="showPage('collections')">Explore collections →</button>
+      <button class="btn best-coin-cta" onclick="showPage('bestCoin')">★ Find the best coin</button>
     </div>
   </div>
 
@@ -307,6 +318,24 @@ footer{border-top:1px solid var(--border);margin-top:45px}
           <p>Explore information and community-made content for REHP.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST COIN -->
+<section id="bestCoin" class="page">
+  <div class="page-top">
+    <button class="btn back-button" onclick="showPage('home')">← Home</button>
+    <div class="eyebrow">Current recommendation</div>
+    <h1>Best Coin</h1>
+    <p>The current coin with the highest overall income.</p>
+  </div>
+  <div class="section">
+    <div class="panel" style="border-color:#8b713c;background:linear-gradient(145deg,#242019,#19191f);padding:clamp(22px,5vw,38px);">
+      <div class="eyebrow" style="color:#e4c16c">★ CURRENT #1</div>
+      <h2 style="font-size:clamp(24px,4vw,34px);margin:7px 0 12px">THE Kraken Coin [TKC]</h2>
+      <p style="color:var(--text);font-size:16px;font-weight:650;margin-bottom:14px">Earns the most overall income.</p>
+      <p style="font-size:14px;line-height:1.8">TKC has a base income of $6,000, slightly below Viral Utopia Coin (VUC), which earns $6,300—a difference of only $300 per flip. However, TKC flips 1.5 times faster than VUC. That faster flip rate means TKC completes more flips in the same amount of time, raising its effective income to $9,000 over an equivalent period. The speed advantage more than offsets its small base-income disadvantage: TKC earns the equivalent of $2,700 more than VUC per comparable time period. Because overall profitability depends on both income per flip and how quickly flips happen, TKC comes out ahead and is currently the most profitable coin.</p>
     </div>
   </div>
 </section>
@@ -382,6 +411,7 @@ const COLLECTIONS = [
   category:"Coins",
   type:"coins",
   description:"Base coins and variants, ordered by rarity.",
+  coinRankingNote:"Based on the shared ranking, THE Kraken Coin has the highest listed average of 5,400 (Heads + Tails divided by 2), placing it #1. Utopia Coin is listed at 5,175 (#2, tied with HeadlessVII). The chat also reports TKC as 1.78× normal Kraken Coin, compared with Virus Utopia at 1.1× normal Utopia. The ranking average is the clearest reason TKC is placed first; the chat's separate profit figures are close and appear inconsistent, so they are not used as the basis here.",
   creditDisplay:"Cliented",
   creditUsername:"Mysteriousgaming_123",
 
@@ -431,7 +461,7 @@ const COLLECTIONS = [
 },
   {
     id: "weather-chances",
-    title: "Weather",
+    title: "Weather Chances",
     category: "Game Information",
     type: "cards",
     description: "Weather events, their chances and obtainable drops.",
@@ -543,6 +573,7 @@ function renderCollectionContent(){
     }
 
     container.innerHTML=`
+      ${c.coinRankingNote?`<section class="coin-ranking-note"><h3>🏆 Why THE Kraken Coin ranks #1</h3><p>${esc(c.coinRankingNote)}</p><div class="coin-ranking-stats"><div class="coin-ranking-stat"><strong>5,400</strong>THE Kraken Coin average (Heads + Tails) ÷ 2 · 1st</div><div class="coin-ranking-stat"><strong>5,175</strong>Utopia Coin average · 2nd (tied with HeadlessVII)</div><div class="coin-ranking-stat"><strong>1.78×</strong>THE Kraken Coin multiplier over normal Kraken Coin</div><div class="coin-ranking-stat"><strong>1.1×</strong>Virus Utopia multiplier over normal Utopia Coin</div></div></section>`:""}
       <div class="collection-list">
         ${entries.map((e,i)=>`
           <div class="coin-row">
