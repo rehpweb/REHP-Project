@@ -3,108 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111216">
 <title>REHP Community</title>
+
 <style>
 :root{
-  --bg:#111216;--surface:#19191f;--surface2:#202027;
-  --line:#303039;--text:#ecebf0;--muted:#9897a2;
-  --accent:#b5a3dc;--accent2:#d5c9ef;
+  --bg:#111216;
+  --surface:#19191f;
+  --surface-hover:#202027;
+  --border:#303039;
+  --text:#ecebf0;
+  --muted:#9998a3;
+  --accent:#c1b0e3;
+  --accent-soft:#e0d5f4;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-line-height:1.55}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55;
+}
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .shell{max-width:1120px;margin:auto;padding:0 26px}
-header{border-bottom:1px solid var(--line);background:#111216}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:14px;font-weight:750;letter-spacing:.13em}
-.brand span{color:var(--accent)}
-.navlinks{display:flex;gap:8px}
-.navlinks button{border:0;background:none;color:var(--muted);padding:9px 13px;border-radius:7px;font-size:13px}
-.navlinks button:hover,.navlinks button.active{background:var(--surface2);color:var(--text)}
-main{min-height:75vh}
+
+/* Header */
+header{
+  background:rgba(17,18,22,.94);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(14px);
+}
+.nav{
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{
+  font-size:13px;font-weight:750;letter-spacing:.13em;
+}
+.brand-mark{color:var(--accent)}
+.navlinks{display:flex;gap:6px}
+.navlinks button{
+  border:0;background:none;color:var(--muted);
+  padding:9px 13px;border-radius:7px;font-size:13px;
+}
+.navlinks button:hover,
+.navlinks button.active{
+  background:var(--surface-hover);color:var(--text);
+}
+
+/* Pages */
+main{min-height:72vh}
 .page{display:none}
-.page.active{display:block;animation:fade .2s ease}
-@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
-.hero{padding:90px 0 68px;max-width:760px}
-.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.19em;font-weight:700;text-transform:uppercase}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-.045em;margin:15px 0 20px;font-weight:750}
-h2{font-size:27px;letter-spacing:-.03em;margin:0}
+.page.active{display:block;animation:appear .2s ease}
+@keyframes appear{
+  from{opacity:.25;transform:translateY(4px)}
+  to{opacity:1;transform:none}
+}
+.hero{padding:92px 0 76px;max-width:770px}
+.eyebrow{
+  color:var(--accent);font-size:10px;
+  letter-spacing:.19em;font-weight:700;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.06;letter-spacing:-.05em;
+  margin:15px 0 20px;font-weight:760;
+}
+h2{font-size:26px;letter-spacing:-.035em;margin:0}
 h3{font-size:16px;margin:0}
 p{color:var(--muted);margin:0}
 .hero p{font-size:16px;max-width:590px}
 .hero-actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:8px;font-size:13px}
-.btn.primary{background:#d1c3eb;color:#211b2b;border-color:#d1c3eb;font-weight:650}
-.btn:hover{filter:brightness(1.1)}
-.section{padding:34px 0 60px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}
+.btn{
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text);padding:11px 16px;border-radius:8px;font-size:13px;
+}
+.btn:hover{background:var(--surface-hover)}
+.btn.primary{
+  background:var(--accent-soft);color:#211b2b;
+  border-color:var(--accent-soft);font-weight:650;
+}
+.section{padding:32px 0 65px}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:15px;margin-bottom:20px;
+}
 .section-head p{font-size:13px;margin-top:5px}
-.home-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}
-.panel{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:23px}
-.feature-panel{min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+
+/* Home */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{
+  border:1px solid var(--border);background:var(--surface);
+  border-radius:12px;padding:24px;
+}
+.feature-panel{
+  min-height:205px;display:flex;flex-direction:column;
+  justify-content:space-between;
+}
 .panel .eyebrow{margin-bottom:10px}
 .panel p{font-size:13px;margin-top:8px}
-.panel-link{font-size:13px;color:var(--accent2);margin-top:18px;display:inline-block}
-.small-grid{display:grid;gap:15px}
-.small-panel{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.small-panel p{margin-top:3px}
-.arrow{color:var(--muted)}
-.page-top{padding:45px 0 28px}
-.page-top h1{font-size:42px;margin:8px 0}
+.panel-link{
+  font-size:13px;color:var(--accent-soft);
+  margin-top:18px;display:inline-block;
+}
+
+/* Collection browser */
+.page-top{padding:48px 0 28px}
+.page-top h1{font-size:42px;margin:8px 0 12px}
 .page-top p{max-width:650px;font-size:14px}
-.list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.list-card{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:20px;transition:border .15s,transform .15s}
-.list-card:hover{border-color:#56505f;transform:translateY(-2px)}
-.list-card p{font-size:13px;margin-top:7px}
-.list-card .meta{margin-top:17px;color:#777681;font-size:11px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
-.toolbar input{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;outline:none;min-width:220px}
-.toolbar input:focus{border-color:#777084}
-.list-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
-.coin-list{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.coin-row{display:grid;grid-template-columns:46px 1fr 100px 115px;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);background:var(--surface)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.toolbar input{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;padding:11px 13px;
+  outline:none;width:min(100%,390px);
+}
+.toolbar input:focus{border-color:#716780}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.collection-card{
+  width:100%;text-align:left;color:inherit;
+  border:1px solid var(--border);border-radius:11px;
+  background:var(--surface);padding:21px;
+  transition:border-color .16s,transform .16s,background .16s;
+}
+.collection-card:hover{
+  border-color:#55505e;background:#1d1c23;transform:translateY(-2px);
+}
+.collection-card h3{margin-top:5px}
+.collection-card p{font-size:13px;margin-top:8px}
+.collection-meta{font-size:11px;color:#777681;margin-top:18px}
+.type-label{
+  display:inline-block;color:var(--muted);
+  border:1px solid var(--border);border-radius:5px;
+  padding:3px 7px;font-size:10px;
+}
+
+/* Collection content */
+.back-button{margin-bottom:22px}
+.collection-heading{padding-bottom:8px}
+.collection-heading h1{font-size:40px}
+.content-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.content-toolbar input{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;padding:10px 12px;
+  outline:none;width:min(100%,340px);
+}
+.content-toolbar input:focus{border-color:#716780}
+.content-count{color:var(--muted);font-size:12px}
+.collection-list{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.coin-row{
+  display:grid;grid-template-columns:45px 1fr 125px 100px;
+  align-items:center;gap:12px;
+  padding:13px 15px;background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
 .coin-row:last-child{border-bottom:0}
 .rank{font-size:12px;color:#777681;font-variant-numeric:tabular-nums}
 .coin-name{font-size:13px;font-weight:600}
-.coin-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.coin-meta{font-size:11px;color:var(--muted);margin-top:3px}
 .odds{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
-.tag{font-size:10px;border:1px solid var(--line);padding:4px 7px;border-radius:5px;color:var(--muted);white-space:nowrap}
+.row-right{display:flex;align-items:center;justify-content:flex-end}
+.tag{
+  font-size:10px;border:1px solid var(--border);
+  padding:4px 7px;border-radius:5px;color:var(--muted);
+  white-space:nowrap;
+}
 .tag.variant{border-color:#514763;color:#c5b6e6}
 .tag.base{color:#92929c}
-.check{width:17px;height:17px;accent-color:var(--accent)}
-.row-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.tier-label{font-size:11px;color:var(--muted)}
 .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
-.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.guide{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.guide p{font-size:13px;margin-top:9px}
-details{border:1px solid var(--line);border-radius:9px;background:var(--surface);margin:9px 0}
-summary{padding:15px;cursor:pointer;font-size:13px;font-weight:600}
-details p{padding:0 15px 16px;font-size:13px}
-footer{border-top:1px solid var(--line);margin-top:40px}
-.footer{padding:23px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#777681;font-size:11px}
-@media(max-width:760px){
- .shell{padding:0 17px}.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0;gap:10px}
- .navlinks{gap:2px}.navlinks button{padding:8px 9px}
- .hero{padding:62px 0 48px}.home-grid{grid-template-columns:1fr}
- .list-grid{grid-template-columns:1fr 1fr}.coin-row{grid-template-columns:30px 1fr 95px}
- .coin-row .tag{display:none}.guide-grid{grid-template-columns:1fr}
+
+/* Other collection types */
+.generic-row{
+  display:flex;align-items:flex-start;gap:13px;
+  padding:15px;background:var(--surface);
+  border-bottom:1px solid var(--border);
 }
-@media(max-width:460px){.list-grid{grid-template-columns:1fr}.navlinks button{font-size:12px}}
+.generic-row:last-child{border-bottom:0}
+.generic-rank{min-width:27px;color:var(--muted);font-size:12px;padding-top:2px}
+.generic-content{flex:1;min-width:0}
+.generic-title{font-size:13px;font-weight:600}
+.generic-detail{font-size:12px;color:var(--muted);margin-top:4px}
+.check{width:17px;height:17px;accent-color:var(--accent);margin-top:3px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--border)}
+th{background:var(--surface-hover);font-weight:600;color:#d4d1dc}
+td{background:var(--surface);color:#c7c5ce}
+tr:last-child td{border-bottom:0}
+
+/* Article reading */
+.article{max-width:760px;margin:0 auto 75px}
+.article-title{font-size:clamp(34px,5vw,48px);line-height:1.13}
+.article-date{font-size:12px;color:var(--muted);margin-top:12px}
+.article-body{margin-top:36px}
+.article-body p{
+  color:#cbc9d2;font-size:16px;line-height:1.95;margin:0 0 25px;
+  white-space:pre-wrap;
+}
+.article-body h2{font-size:23px;margin:35px 0 15px}
+.article-body h3{font-size:18px;margin:28px 0 12px}
+
+/* Footer */
+footer{border-top:1px solid var(--border);margin-top:45px}
+.footer{
+  padding:23px 0;display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;color:#777681;font-size:11px;
+}
+
+@media(max-width:760px){
+  .shell{padding:0 17px}
+  .nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0;gap:10px}
+  .navlinks{gap:2px}
+  .navlinks button{padding:8px 9px}
+  .hero{padding:62px 0 50px}
+  .home-grid{grid-template-columns:1fr}
+  .collection-grid{grid-template-columns:1fr 1fr}
+  .coin-row{grid-template-columns:30px 1fr 100px}
+  .coin-row .row-right{display:none}
+}
+@media(max-width:460px){
+  .collection-grid{grid-template-columns:1fr}
+  .navlinks button{font-size:12px}
+  .coin-row{grid-template-columns:25px 1fr 85px;gap:7px;padding:12px}
+  .odds{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 <header>
   <div class="shell nav">
-    <a class="brand" href="#" onclick="showPage('home')">REHP <span>COMMUNITY</span></a>
+    <a class="brand" href="#" onclick="showPage('home')">
+      REHP <span class="brand-mark">COMMUNITY</span>
+    </a>
     <nav class="navlinks">
       <button class="active" data-page="home" onclick="showPage('home')">Home</button>
-      <button data-page="lists" onclick="showPage('lists')">Lists</button>
-      <button data-page="guides" onclick="showPage('guides')">Guides</button>
-      <button data-page="faq" onclick="showPage('faq')">FAQ</button>
+      <button data-page="collections" onclick="showPage('collections')">Collections</button>
     </nav>
   </div>
 </header>
@@ -116,82 +255,80 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   <div class="hero">
     <div class="eyebrow">Fan-made community resource</div>
     <h1>RE: HEADS,<br>PLEASE!</h1>
-    <p>A community hub for lists, discoveries and useful resources. Explore what's been collected and find something worth chasing.</p>
+    <p>A community space for collections, discoveries, rankings and writing. Explore what the community has put together.</p>
     <div class="hero-actions">
-      <button class="btn primary" onclick="showPage('lists')">Explore lists →</button>
-      <button class="btn" onclick="showPage('guides')">Browse guides</button>
+      <button class="btn primary" onclick="showPage('collections')">Explore collections →</button>
     </div>
   </div>
+
   <div class="section">
     <div class="section-head">
-      <div><h2>Explore</h2><p>A few places to get started.</p></div>
+      <div>
+        <h2>Explore</h2>
+        <p>Community resources in one place.</p>
+      </div>
     </div>
     <div class="home-grid">
       <div class="panel feature-panel">
         <div>
-          <div class="eyebrow">Community lists</div>
-          <h2>Browse collections</h2>
-          <p>Rankings, coin collections, checklists and other player-made resources.</p>
+          <div class="eyebrow">Community</div>
+          <h2>Collections</h2>
+          <p>Browse coin rarities, rankings, checklists and written articles.</p>
         </div>
-        <a class="panel-link" href="#" onclick="showPage('lists')">View all lists →</a>
+        <a class="panel-link" href="#" onclick="showPage('collections')">Browse collections →</a>
       </div>
-      <div class="small-grid">
-        <div class="panel small-panel">
-          <div><h3>Guides</h3><p>Helpful information.</p></div>
-          <a class="arrow" href="#" onclick="showPage('guides')">→</a>
-        </div>
-        <div class="panel small-panel">
-          <div><h3>FAQ</h3><p>Common questions.</p></div>
-          <a class="arrow" href="#" onclick="showPage('faq')">→</a>
+      <div class="panel feature-panel">
+        <div>
+          <div class="eyebrow">A shared resource</div>
+          <h2>Discover something new.</h2>
+          <p>Explore information and community-made content for REHP.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- LISTS -->
-<section id="lists" class="page">
+<!-- COLLECTION BROWSER -->
+<section id="collections" class="page">
   <div class="page-top">
     <div class="eyebrow">Community resources</div>
-    <h1>Lists</h1>
-    <p>Browse collections and rankings. Select a list to view its entries and track your progress.</p>
-  </div>
-  <div id="listCards" class="list-grid"></div>
-</section>
-
-<!-- LIST VIEW -->
-<section id="listview" class="page">
-  <div class="page-top">
-    <button class="btn" onclick="showPage('lists')" style="margin-bottom:20px">← All lists</button>
-    <div class="eyebrow" id="listEyebrow">Community list</div>
-    <h1 id="listHeading"></h1>
-    <p id="listDescription"></p>
+    <h1>Collections</h1>
+    <p>Browse all community content in one place.</p>
   </div>
   <div class="toolbar">
-    <input id="listSearch" placeholder="Search entries..." oninput="renderEntries()">
+    <input id="collectionSearch" placeholder="Search collections..." oninput="renderCollections()">
   </div>
-  <div id="listContent"></div>
+  <div id="collectionGrid" class="collection-grid"></div>
 </section>
 
-<!-- GUIDES -->
-<section id="guides" class="page">
-  <div class="page-top">
-    <div class="eyebrow">Community information</div>
-    <h1>Guides</h1>
-    <p>Useful information and player resources.</p>
+<!-- COLLECTION DETAIL -->
+<section id="collectionView" class="page">
+  <div class="page-top collection-heading">
+    <button class="btn back-button" onclick="showPage('collections')">← All collections</button>
+    <div class="eyebrow" id="collectionTypeLabel"></div>
+    <h1 id="collectionTitle"></h1>
+    <p id="collectionDescription"></p>
   </div>
-  <div class="guide-grid" id="guideGrid"></div>
+  <div class="content-toolbar">
+    <input id="entrySearch" placeholder="Search entries..." oninput="renderCollectionContent()">
+    <span class="content-count" id="entryCount"></span>
+  </div>
+  <div id="collectionContent"></div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" class="page">
+<!-- ARTICLE -->
+<section id="articleView" class="page">
   <div class="page-top">
-    <div class="eyebrow">Help & information</div>
-    <h1>FAQ</h1>
-    <p>Questions about this community website.</p>
+    <button class="btn back-button" onclick="showPage('collectionView')">← Back to collection</button>
   </div>
-  <div id="faqContent"></div>
+  <article class="article">
+    <div class="eyebrow" id="articleCategory"></div>
+    <h1 class="article-title" id="articleTitle"></h1>
+    <div class="article-date" id="articleDate"></div>
+    <div class="article-body" id="articleBody"></div>
+  </article>
 </section>
+
 </main>
 
 <footer>
@@ -202,152 +339,252 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </footer>
 
 <script>
-/* EDIT LISTS HERE — add, remove or change entries.
-   Types: "coins", "ranking", "checklist", "table"
-   Coin odds are listed as 1 in X.
+/*
+  CONTENT TYPES:
+  coins      - coin entries with rarity odds
+  ranking    - ranked entries
+  checklist  - locally saved checkboxes
+  table     - table using columns and rows
+  essay     - text article using paragraphs and optional headings
+
+  Add actual content directly inside COLLECTIONS.
+  Only published collections in this array appear on the website.
 */
-const LISTS = [
+
+const COLLECTIONS = [
 {
- id:"coins",title:"Coin Rarities",category:"Coins",type:"coins",
- description:"Base coins and variants, ordered by rarity.",
- entries:[
-  {name:"Penny Coin",odds:1,tier:"Common",kind:"BASE"},
-  {name:"Dalgona Coin",odds:2,tier:"Common",kind:"BASE"},
-  {name:"Plush Coin",odds:3,tier:"Common",kind:"BASE"},
-  {name:"Gear Coin",odds:5,tier:"Uncommon",kind:"BASE"},
-  {name:"Slime Coin",odds:8,tier:"Uncommon",kind:"BASE"},
-  {name:"Clover Coin",odds:10,tier:"Uncommon",kind:"BASE"},
-  {name:"Skater Coin",odds:50,tier:"Uncommon",kind:"BASE"},
-  {name:"Seaweed Coin",odds:100,tier:"Rare",kind:"BASE"},
-  {name:"Friendship Coin",odds:200,tier:"Rare",kind:"BASE"},
-  {name:"Graph Coin",odds:300,tier:"Rare",kind:"BASE"},
-  {name:"Rhythm Coin",odds:400,tier:"Rare",kind:"BASE"},
-  {name:"Dream Coin",odds:1500,tier:"Epic",kind:"BASE"},
-  {name:"Zone Coin",odds:2000,tier:"Epic",kind:"BASE"},
-  {name:"Leveling Coin",odds:3000,tier:"Epic",kind:"BASE"},
-  {name:"Lock Coin",odds:10000,tier:"Legendary",kind:"BASE"},
-  {name:"Black Rose Coin",odds:15000,tier:"Legendary",kind:"BASE"},
-  {name:"Overdrive Coin",odds:20000,tier:"Legendary",kind:"BASE"},
-  {name:"Calendar Coin",odds:75000,tier:"Mythic",kind:"BASE"},
-  {name:"Gamblecore Coin",odds:90000,tier:"Mythic",kind:"BASE"},
-  {name:"Glitchpop Coin",odds:100000,tier:"Mythic",kind:"BASE"},
-  {name:"Kraken Coin",odds:300000,tier:"Godly",kind:"BASE"},
-  {name:"Trinity Coin",odds:400000,tier:"Godly",kind:"BASE"},
-  {name:"Chronos Coin",odds:600000,tier:"Godly",kind:"BASE"},
-  {name:"Utopia Coin",odds:750000,tier:"Godly",kind:"BASE"},
-  {name:"Suspicious Slime Coin",odds:125,tier:"Rare",kind:"VARIANT",weather:"Foggy"},
-  {name:"Titanic Clover Coin",odds:390,tier:"Rare",kind:"VARIANT",weather:"Rainy"},
-  {name:"Unlucky Clover Coin",odds:6150,tier:"Epic",kind:"VARIANT",weather:"Solar Eclipse"},
-  {name:"Doubloon Coin",odds:1275,tier:"Rare",kind:"VARIANT",weather:"Rainy"},
-  {name:"Static Rhythm Coin",odds:6000,tier:"Epic",kind:"VARIANT",weather:"Thunderstorm"},
-  {name:"Awakened Dream Coin",odds:2200,tier:"Mythic",kind:"VARIANT",weather:"No Weather"},
-  {name:"Eaten Sun Coin",odds:165000,tier:"Mythic",kind:"VARIANT",weather:"Solar Eclipse"},
-  {name:"Vault Coin",odds:75000,tier:"Mythic",kind:"VARIANT",weather:"Foggy"},
-  {name:"Red Rose Coin",odds:110000,tier:"Mythic",kind:"VARIANT",weather:"Foggy"},
-  {name:"Overgrown Rose Coin",odds:165000,tier:"Legendary",kind:"VARIANT",weather:"Rainy"},
-  {name:"Void Flower Coin",odds:1650000,tier:"Godly",kind:"VARIANT",weather:"Solar Eclipse"},
-  {name:"Overcharged Coin",odds:300000,tier:"Legendary",kind:"VARIANT",weather:"Thunderstorm"},
-  {name:"Moon Dial Coin",odds:5500000,tier:"Godly",kind:"VARIANT",weather:"Full Moon"},
-  {name:"Lunar Core Coin",odds:7000000,tier:"Godly",kind:"VARIANT",weather:"Full Moon"},
-  {name:"THE Kraken Coin",odds:33750000,tier:"Godly",kind:"VARIANT",weather:"Solar Eclipse"},
-  {name:"Viral Utopia Coin",odds:7500000,tier:"Godly",kind:"VARIANT",weather:"Rainy"}
- ]
+  id:"coin-rarities",
+  title:"Coin Rarities",
+  category:"Coins",
+  type:"coins",
+  description:"Base coins and variants, ordered by rarity.",
+  entries:[
+    {name:"Penny Coin",odds:1,tier:"Common",kind:"BASE"},
+    {name:"Dalgona Coin",odds:2,tier:"Common",kind:"BASE"},
+    {name:"Plush Coin",odds:3,tier:"Common",kind:"BASE"},
+    {name:"Gear Coin",odds:5,tier:"Uncommon",kind:"BASE"},
+    {name:"Slime Coin",odds:8,tier:"Uncommon",kind:"BASE"},
+    {name:"Clover Coin",odds:10,tier:"Uncommon",kind:"BASE"},
+    {name:"Skater Coin",odds:50,tier:"Uncommon",kind:"BASE"},
+    {name:"Seaweed Coin",odds:100,tier:"Rare",kind:"BASE"},
+    {name:"Friendship Coin",odds:200,tier:"Rare",kind:"BASE"},
+    {name:"Graph Coin",odds:300,tier:"Rare",kind:"BASE"},
+    {name:"Rhythm Coin",odds:400,tier:"Rare",kind:"BASE"},
+    {name:"Dream Coin",odds:1500,tier:"Epic",kind:"BASE"},
+    {name:"Zone Coin",odds:2000,tier:"Epic",kind:"BASE"},
+    {name:"Leveling Coin",odds:3000,tier:"Epic",kind:"BASE"},
+    {name:"Lock Coin",odds:10000,tier:"Legendary",kind:"BASE"},
+    {name:"Black Rose Coin",odds:15000,tier:"Legendary",kind:"BASE"},
+    {name:"Overdrive Coin",odds:20000,tier:"Legendary",kind:"BASE"},
+    {name:"Calendar Coin",odds:75000,tier:"Mythic",kind:"BASE"},
+    {name:"Gamblecore Coin",odds:90000,tier:"Mythic",kind:"BASE"},
+    {name:"Glitchpop Coin",odds:100000,tier:"Mythic",kind:"BASE"},
+    {name:"Kraken Coin",odds:300000,tier:"Godly",kind:"BASE"},
+    {name:"Trinity Coin",odds:400000,tier:"Godly",kind:"BASE"},
+    {name:"Chronos Coin",odds:600000,tier:"Godly",kind:"BASE"},
+    {name:"Utopia Coin",odds:750000,tier:"Godly",kind:"BASE"},
+
+    {name:"Suspicious Slime Coin",odds:125,tier:"Rare",kind:"VARIANT",weather:"Foggy"},
+    {name:"Titanic Clover Coin",odds:390,tier:"Rare",kind:"VARIANT",weather:"Rainy"},
+    {name:"Unlucky Clover Coin",odds:6150,tier:"Epic",kind:"VARIANT",weather:"Solar Eclipse"},
+    {name:"Doubloon Coin",odds:1275,tier:"Rare",kind:"VARIANT",weather:"Rainy"},
+    {name:"Static Rhythm Coin",odds:6000,tier:"Epic",kind:"VARIANT",weather:"Thunderstorm"},
+    {name:"Awakened Dream Coin",odds:2200,tier:"Mythic",kind:"VARIANT",weather:"No Weather"},
+    {name:"Eaten Sun Coin",odds:165000,tier:"Mythic",kind:"VARIANT",weather:"Solar Eclipse"},
+    {name:"Vault Coin",odds:75000,tier:"Mythic",kind:"VARIANT",weather:"Foggy"},
+    {name:"Red Rose Coin",odds:110000,tier:"Mythic",kind:"VARIANT",weather:"Foggy"},
+    {name:"Overgrown Rose Coin",odds:165000,tier:"Legendary",kind:"VARIANT",weather:"Rainy"},
+    {name:"Void Flower Coin",odds:1650000,tier:"Godly",kind:"VARIANT",weather:"Solar Eclipse"},
+    {name:"Overcharged Coin",odds:300000,tier:"Legendary",kind:"VARIANT",weather:"Thunderstorm"},
+    {name:"Moon Dial Coin",odds:5500000,tier:"Godly",kind:"VARIANT",weather:"Full Moon"},
+    {name:"Lunar Core Coin",odds:7000000,tier:"Godly",kind:"VARIANT",weather:"Full Moon"},
+    {name:"THE Kraken Coin",odds:33750000,tier:"Godly",kind:"VARIANT",weather:"Solar Eclipse"},
+    {name:"Viral Utopia Coin",odds:7500000,tier:"Godly",kind:"VARIANT",weather:"Rainy"}
+  ]
 }
-/* ADD MORE LISTS HERE:
-{
- id:"your-list",title:"Your List",category:"Community",type:"ranking",
- description:"Description here.",
- entries:[
-  {name:"First entry",detail:"Optional detail"},
-  {name:"Second entry",detail:"Optional detail"}
- ]
-},
-*/
 ];
 
-const GUIDES=[
- {title:"Using the lists",text:"Browse lists and use the search bar to find entries. Checklists save your progress in your browser."},
- {title:"List contributions",text:"Community lists can be updated by editing the list data in this website's source code."},
- {title:"About this website",text:"This is an unofficial fan-made community resource. It is not affiliated with the game's developers."}
-];
-const FAQ=[
- {q:"Is this an official website?",a:"No. This is an unofficial fan-made community website."},
- {q:"How does checklist saving work?",a:"Your checklist progress is saved locally in your browser. It is not shared between devices or accounts."},
- {q:"How do I add a list?",a:"Lists are added in the LISTS array in the website source. Each list has a title, description, type and entries."},
- {q:"Can I suggest corrections?",a:"This community resource may contain errors. Please verify information in-game."}
-];
+/* Navigation */
+let currentCollection=null;
+let lastCollectionPage="collections";
 
-let currentList=null;
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 const fmt=n=>Number(n).toLocaleString("en-US");
-const key=id=>"rehp-check-"+id;
+const storageKey=id=>"rehp-progress-"+id;
 
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $("#"+id).classList.add("active");
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="lists")renderCards();
- if(id==="guides")renderGuides();
- if(id==="faq")renderFAQ();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=$("#"+id);
+  if(page)page.classList.add("active");
+
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+
+  if(id==="collections")renderCollections();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function renderCards(){
- $("#listCards").innerHTML=LISTS.map(l=>`
-  <button class="list-card" style="text-align:left;color:inherit;width:100%" onclick="openList('${esc(l.id)}')">
-   <div class="eyebrow">${esc(l.category||"Community")}</div>
-   <h3>${esc(l.title)}</h3>
-   <p>${esc(l.description||"Community list")}</p>
-   <div class="meta">${l.entries.length} entries　·　${l.type}</div>
-  </button>`).join("");
+/* Collection browser */
+function renderCollections(){
+  const q=$("#collectionSearch").value.trim().toLowerCase();
+  const results=COLLECTIONS.filter(c=>
+    (c.title+" "+(c.category||"")+" "+(c.description||"")).toLowerCase().includes(q)
+  );
+
+  if(!results.length){
+    $("#collectionGrid").innerHTML='<div class="empty">No collections found.</div>';
+    return;
+  }
+
+  $("#collectionGrid").innerHTML=results.map(c=>`
+    <button class="collection-card" onclick="openCollection('${esc(c.id)}')">
+      <div class="eyebrow">${esc(c.category||"Community")}</div>
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.description||"")}</p>
+      <div class="collection-meta">
+        ${c.type==="essay"?"Article":c.type==="coins"?"Coin collection":c.type==="checklist"?"Checklist":c.type==="table"?"Table":"Collection"}
+        ${c.entries?` · ${c.entries.length} entries`:""}
+      </div>
+    </button>
+  `).join("");
 }
-function openList(id){
- currentList=LISTS.find(l=>l.id===id);
- if(!currentList)return;
- $("#listHeading").textContent=currentList.title;
- $("#listDescription").textContent=currentList.description||"";
- $("#listSearch").value="";
- renderEntries();
- showPage("listview");
+
+function openCollection(id){
+  currentCollection=COLLECTIONS.find(c=>c.id===id);
+  if(!currentCollection)return;
+
+  $("#collectionTitle").textContent=currentCollection.title;
+  $("#collectionDescription").textContent=currentCollection.description||"";
+  $("#collectionTypeLabel").textContent=currentCollection.category||"Community collection";
+  $("#entrySearch").value="";
+
+  if(currentCollection.type==="essay"){
+    openArticle(currentCollection);
+    return;
+  }
+
+  renderCollectionContent();
+  showPage("collectionView");
 }
-function renderEntries(){
- if(!currentList)return;
- let entries=[...currentList.entries];
- if(currentList.type==="coins")entries.sort((a,b)=>b.odds-a.odds);
- const q=$("#listSearch").value.toLowerCase();
- entries=entries.filter(e=>(e.name+" "+(e.detail||"")+" "+(e.weather||"")+" "+(e.tier||"")).toLowerCase().includes(q));
- if(currentList.type==="coins"){
-  $("#listContent").innerHTML=`<div class="list-title"><h3>Entries</h3><span class="tag">${entries.length} shown</span></div><div class="coin-list">${
-   entries.map((e,i)=>`<div class="coin-row">
-    <span class="rank">${i+1}</span>
-    <div><div class="coin-name">${esc(e.name)}</div><div class="coin-meta">${esc(e.tier)}${e.weather?" · "+esc(e.weather):""}</div></div>
-    <div class="odds">1 in ${fmt(e.odds)}</div>
-    <div class="row-right"><span class="tag ${e.kind==="VARIANT"?"variant":"base"}">${e.kind}</span></div>
-   </div>`).join("")}</div>`;
- }else{
-  const checked=JSON.parse(localStorage.getItem(key(currentList.id))||"[]");
-  $("#listContent").innerHTML=`<div class="list-title"><h3>Entries</h3><span class="tag">${checked.length}/${currentList.entries.length} completed</span></div><div class="coin-list">${
-   entries.map((e,i)=>`<div class="coin-row" style="grid-template-columns:35px 1fr">
-    <input class="check" type="checkbox" ${checked.includes(e.name)?"checked":""} onchange="toggleCheck('${esc(e.name)}',this.checked)">
-    <div><div class="coin-name" ${checked.includes(e.name)?'style="opacity:.55;text-decoration:line-through"':''}>${esc(e.name)}</div>${e.detail?`<div class="coin-meta">${esc(e.detail)}</div>`:""}</div>
-   </div>`).join("")}</div>`;
- }
- if(!entries.length)$("#listContent").innerHTML='<div class="empty">No entries found.</div>';
+
+/* Collection content renderer */
+function renderCollectionContent(){
+  if(!currentCollection)return;
+
+  const c=currentCollection;
+  const search=$("#entrySearch").value.trim().toLowerCase();
+  const container=$("#collectionContent");
+
+  if(c.type==="coins"){
+    let entries=[...c.entries].sort((a,b)=>b.odds-a.odds);
+    entries=entries.filter(e=>
+      (e.name+" "+(e.tier||"")+" "+(e.kind||"")+" "+(e.weather||"")).toLowerCase().includes(search)
+    );
+
+    $("#entryCount").textContent=`${entries.length} entries`;
+
+    if(!entries.length){
+      container.innerHTML='<div class="empty">No entries found.</div>';
+      return;
+    }
+
+    container.innerHTML=`
+      <div class="collection-list">
+        ${entries.map((e,i)=>`
+          <div class="coin-row">
+            <span class="rank">${i+1}</span>
+            <div>
+              <div class="coin-name">${esc(e.name)}</div>
+              <div class="coin-meta">${esc(e.tier||"")}${e.weather?" · "+esc(e.weather):""}</div>
+            </div>
+            <div class="odds">1 in ${fmt(e.odds)}</div>
+            <div class="row-right"><span class="tag ${e.kind==="VARIANT"?"variant":"base"}">${esc(e.kind||"")}</span></div>
+          </div>
+        `).join("")}
+      </div>`;
+    return;
+  }
+
+  if(c.type==="checklist"||c.type==="ranking"){
+    let entries=(c.entries||[]).filter(e=>
+      (e.name+" "+(e.detail||"")).toLowerCase().includes(search)
+    );
+    const saved=JSON.parse(localStorage.getItem(storageKey(c.id))||"[]");
+
+    $("#entryCount").textContent=c.type==="checklist"
+      ?`${saved.length}/${(c.entries||[]).length} completed`
+      :`${entries.length} entries`;
+
+    container.innerHTML=entries.length?`
+      <div class="collection-list">
+        ${entries.map((e,i)=>`
+          <div class="generic-row">
+            ${c.type==="checklist"
+              ?`<input class="check" type="checkbox" ${saved.includes(e.name)?"checked":""}
+                  onchange="toggleProgress('${esc(e.name)}',this.checked)">`
+              :`<span class="generic-rank">${i+1}</span>`}
+            <div class="generic-content">
+              <div class="generic-title">${esc(e.name)}</div>
+              ${e.detail?`<div class="generic-detail">${esc(e.detail)}</div>`:""}
+            </div>
+          </div>
+        `).join("")}
+      </div>`:'<div class="empty">No entries found.</div>';
+    return;
+  }
+
+  if(c.type==="table"){
+    const cols=c.columns||[];
+    const rows=(c.rows||[]).filter(row=>row.join(" ").toLowerCase().includes(search));
+    $("#entryCount").textContent=`${rows.length} rows`;
+    container.innerHTML=rows.length?`
+      <div class="table-wrap">
+        <table>
+          <thead><tr>${cols.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>`:'<div class="empty">No entries found.</div>';
+    return;
+  }
+
+  $("#entryCount").textContent="";
+  container.innerHTML='<div class="empty">Nothing to display.</div>';
 }
-function toggleCheck(name,checked){
- let arr=JSON.parse(localStorage.getItem(key(currentList.id))||"[]");
- arr=checked?[...new Set([...arr,name])]:arr.filter(x=>x!==name);
- localStorage.setItem(key(currentList.id),JSON.stringify(arr));
- renderEntries();
+
+/* Local checklist progress */
+function toggleProgress(name,checked){
+  if(!currentCollection)return;
+  let arr=JSON.parse(localStorage.getItem(storageKey(currentCollection.id))||"[]");
+  arr=checked?[...new Set([...arr,name])]:arr.filter(x=>x!==name);
+  localStorage.setItem(storageKey(currentCollection.id),JSON.stringify(arr));
+  renderCollectionContent();
 }
-function renderGuides(){
- $("#guideGrid").innerHTML=GUIDES.map(g=>`<article class="guide"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></article>`).join("");
+
+/* Essay/article support */
+function openArticle(c){
+  lastCollectionPage="collections";
+  $("#articleCategory").textContent=c.category||"Community writing";
+  $("#articleTitle").textContent=c.title;
+  $("#articleDate").textContent=c.date||"";
+  const body=$("#articleBody");
+
+  body.innerHTML=(c.content||c.paragraphs||[]).map(item=>{
+    if(typeof item==="string")return `<p>${esc(item)}</p>`;
+    if(item.heading)return `<h2>${esc(item.heading)}</h2>`;
+    if(item.subheading)return `<h3>${esc(item.subheading)}</h3>`;
+    if(item.text)return `<p>${esc(item.text)}</p>`;
+    return "";
+  }).join("");
+
+  showPage("articleView");
 }
-function renderFAQ(){
- $("#faqContent").innerHTML=FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
-}
-renderCards();renderGuides();renderFAQ();
+
+/* Initial render */
+renderCollections();
 </script>
 </body>
 </html>
