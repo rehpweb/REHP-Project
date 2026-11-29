@@ -157,13 +157,6 @@ p{color:var(--muted);margin:0}
 .content-toolbar input:focus{border-color:#716780}
 .content-count{color:var(--muted);font-size:12px}
 .collection-list{border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.coin-ranking-note{margin:0 0 14px;padding:16px;border:1px solid #4b4532;border-radius:12px;background:linear-gradient(135deg,#211e17,#19191f);}
-.coin-ranking-note h3{margin:0 0 8px;font-size:15px;color:#f1d58a}
-.coin-ranking-note p{margin:0 0 10px;color:var(--text);font-size:13px;line-height:1.6}
-.coin-ranking-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.coin-ranking-stat{border:1px solid var(--border);background:#17171c;border-radius:8px;padding:10px;font-size:12px;color:var(--muted)}
-.coin-ranking-stat strong{display:block;color:var(--text);font-size:15px;margin-bottom:3px}
-@media(max-width:520px){.coin-ranking-stats{grid-template-columns:1fr}}
 
 .coin-row{
   display:grid;grid-template-columns:45px 1fr 125px 100px;
@@ -411,7 +404,6 @@ const COLLECTIONS = [
   category:"Coins",
   type:"coins",
   description:"Base coins and variants, ordered by rarity.",
-  coinRankingNote:"Based on the shared ranking, THE Kraken Coin has the highest listed average of 5,400 (Heads + Tails divided by 2), placing it #1. Utopia Coin is listed at 5,175 (#2, tied with HeadlessVII). The chat also reports TKC as 1.78× normal Kraken Coin, compared with Virus Utopia at 1.1× normal Utopia. The ranking average is the clearest reason TKC is placed first; the chat's separate profit figures are close and appear inconsistent, so they are not used as the basis here.",
   creditDisplay:"Cliented",
   creditUsername:"Mysteriousgaming_123",
 
@@ -573,7 +565,6 @@ function renderCollectionContent(){
     }
 
     container.innerHTML=`
-      ${c.coinRankingNote?`<section class="coin-ranking-note"><h3>🏆 Why THE Kraken Coin ranks #1</h3><p>${esc(c.coinRankingNote)}</p><div class="coin-ranking-stats"><div class="coin-ranking-stat"><strong>5,400</strong>THE Kraken Coin average (Heads + Tails) ÷ 2 · 1st</div><div class="coin-ranking-stat"><strong>5,175</strong>Utopia Coin average · 2nd (tied with HeadlessVII)</div><div class="coin-ranking-stat"><strong>1.78×</strong>THE Kraken Coin multiplier over normal Kraken Coin</div><div class="coin-ranking-stat"><strong>1.1×</strong>Virus Utopia multiplier over normal Utopia Coin</div></div></section>`:""}
       <div class="collection-list">
         ${entries.map((e,i)=>`
           <div class="coin-row">
