@@ -196,6 +196,25 @@ th{background:var(--surface-hover);font-weight:600;color:#d4d1dc}
 td{background:var(--surface);color:#c7c5ce}
 tr:last-child td{border-bottom:0}
 
+
+/* Flexible information cards */
+.info-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;min-width:0;transition:border-color .18s,transform .18s}
+.info-card:hover{border-color:#55505e;transform:translateY(-2px)}
+.info-card-image{height:180px;background:#101116;overflow:hidden}
+.info-card-image img{width:100%;height:100%;display:block;object-fit:cover}
+.info-card-content{padding:18px}
+.info-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.info-card-header h3{font-size:17px}
+.info-card-chance{font-size:12px;color:var(--muted);white-space:nowrap}
+.info-card-percentage{display:inline-block;margin-top:6px;color:var(--accent);font-size:12px}
+.info-card-content p{font-size:13px;line-height:1.7;margin-top:12px}
+.info-card-drops{border-top:1px solid var(--border);margin-top:16px;padding-top:14px}
+.info-card-drops-label{font-size:10px;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:9px}
+.info-card-drop-list{display:flex;flex-wrap:wrap;gap:7px}
+.info-card-drop{border:1px solid var(--border);background:rgba(255,255,255,.035);padding:5px 9px;border-radius:7px;font-size:11px;overflow-wrap:anywhere}
+@media(max-width:460px){.info-card-grid{grid-template-columns:1fr}.info-card-image{height:165px}}
+
 /* Article reading */
 .article{max-width:760px;margin:0 auto 75px}
 .article-title{font-size:clamp(34px,5vw,48px);line-height:1.13}
@@ -344,7 +363,7 @@ footer{border-top:1px solid var(--border);margin-top:45px}
   coins      - coin entries with rarity odds
   ranking    - ranked entries
   checklist  - locally saved checkboxes
-  table     - table using columns and rows
+  table     - table using columns and rows\n  cards     - flexible cards with optional images, descriptions, drops
   essay     - text article using paragraphs and optional headings
 
   Add actual content directly inside COLLECTIONS.
@@ -403,20 +422,19 @@ const COLLECTIONS = [
   ]
 },
   {
-  id: "weather-chances",
-  title: "Weather Chances",
-  category: "Game Information",
-  type: "table",
-  description: "The chances of each weather occurring.",
-  columns: ["Weather", "Chance", "Percentage"],
-  rows: [
-    ["Fog", "1 in 500", "0.2%"],
-    ["Rain", "1 in 750", "0.133%"],
-    ["Thunderstorm", "1 in 1,000", "0.1%"],
-    ["Full Moon", "1 in 5,000", "0.02%"],
-    ["Solar Eclipse", "1 in 7,500", "0.0133%"]
-  ]
-}
+    id: "weather-chances",
+    title: "Weather Chances",
+    category: "Game Information",
+    type: "cards",
+    description: "Weather events, their chances and obtainable drops.",
+    cards: [
+      { title: "Fog", chance: "1 in 500", percentage: "0.2%", description: "", image: "", drops: ["Suspicious Slime Coin", "Vault Coin", "Red Rose Coin"] },
+      { title: "Rain", chance: "1 in 750", percentage: "0.133%", description: "", image: "", drops: ["Titanic Clover Coin", "Doubloon Coin", "Overgrown Rose Coin", "Viral Utopia Coin"] },
+      { title: "Thunderstorm", chance: "1 in 1,000", percentage: "0.1%", description: "", image: "", drops: ["Static Rhythm Coin", "Overcharged Coin"] },
+      { title: "Full Moon", chance: "1 in 5,000", percentage: "0.02%", description: "", image: "", drops: ["Moon Dial Coin", "Lunar Core Coin"] },
+      { title: "Solar Eclipse", chance: "1 in 7,500", percentage: "0.0133%", description: "", image: "", drops: ["Unlucky Clover Coin", "Eaten Sun Coin", "Void Flower Coin", "THE Kraken Coin"] }
+    ]
+  }
 ];
 
 /* Navigation */
@@ -461,7 +479,7 @@ function renderCollections(){
       <h3>${esc(c.title)}</h3>
       <p>${esc(c.description||"")}</p>
       <div class="collection-meta">
-        ${c.type==="essay"?"Article":c.type==="coins"?"Coin collection":c.type==="checklist"?"Checklist":c.type==="table"?"Table":"Collection"}
+        ${c.type==="essay"?"Article":c.type==="coins"?"Coin collection":c.type==="checklist"?"Checklist":c.type==="table"?"Table":c.type==="cards"?"Cards":"Collection"}
         ${c.entries?` · ${c.entries.length} entries`:""}
       </div>
     </button>
@@ -563,6 +581,35 @@ function renderCollectionContent(){
           <tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
         </table>
       </div>`:'<div class="empty">No entries found.</div>';
+    return;
+  }
+
+  if(c.type==="cards"){
+    const cards=(c.cards||[]).filter(card=>
+      [card.title,card.chance,card.percentage,card.description,...(card.drops||[])].filter(Boolean).join(" ").toLowerCase().includes(search)
+    );
+    $("#entryCount").textContent=`${cards.length} cards`;
+    container.innerHTML=cards.length?`
+      <div class="info-card-grid">
+        ${cards.map(card=>`
+          <article class="info-card">
+            ${card.image?`<div class="info-card-image"><img src="${esc(card.image)}" alt="${esc(card.title||"Card image")}" loading="lazy"></div>`:""}
+            <div class="info-card-content">
+              <div class="info-card-header">
+                <h3>${esc(card.title||"Untitled card")}</h3>
+                ${card.chance?`<span class="info-card-chance">${esc(card.chance)}</span>`:""}
+              </div>
+              ${card.percentage?`<span class="info-card-percentage">${esc(card.percentage)}</span>`:""}
+              ${card.description?`<p>${esc(card.description)}</p>`:""}
+              ${(card.drops||[]).filter(Boolean).length?`
+                <div class="info-card-drops">
+                  <span class="info-card-drops-label">DROPS</span>
+                  <div class="info-card-drop-list">${card.drops.filter(Boolean).map(drop=>`<span class="info-card-drop">${esc(drop)}</span>`).join("")}</div>
+                </div>`:""}
+            </div>
+          </article>
+        `).join("")}
+      </div>`:'<div class="empty">No cards found.</div>';
     return;
   }
 
