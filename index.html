@@ -215,6 +215,10 @@ tr:last-child td{border-bottom:0}
 .info-card-drop{border:1px solid var(--border);background:rgba(255,255,255,.035);padding:5px 9px;border-radius:7px;font-size:11px;overflow-wrap:anywhere}
 @media(max-width:460px){.info-card-grid{grid-template-columns:1fr}.info-card-image{height:165px}}
 
+/* Optional per-collection credits */
+.collection-credit{display:none;margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.collection-credit.show{display:block}
+
 /* Article reading */
 .article{max-width:760px;margin:0 auto 75px}
 .article-title{font-size:clamp(34px,5vw,48px);line-height:1.13}
@@ -327,6 +331,7 @@ footer{border-top:1px solid var(--border);margin-top:45px}
     <div class="eyebrow" id="collectionTypeLabel"></div>
     <h1 id="collectionTitle"></h1>
     <p id="collectionDescription"></p>
+    <div id="collectionCredit" class="collection-credit"></div>
   </div>
   <div class="content-toolbar">
     <input id="entrySearch" placeholder="Search entries..." oninput="renderCollectionContent()">
@@ -345,7 +350,7 @@ footer{border-top:1px solid var(--border);margin-top:45px}
     <h1 class="article-title" id="articleTitle"></h1>
     <div class="article-date" id="articleDate"></div>
     <div class="article-body" id="articleBody"></div>
-  </article>
+    </article>
 </section>
 
 </main>
@@ -377,6 +382,9 @@ const COLLECTIONS = [
   category:"Coins",
   type:"coins",
   description:"Base coins and variants, ordered by rarity.",
+  creditDisplay:"Cliented",
+  creditUsername:"Mysteriousgaming_123",
+
   entries:[
     {name:"Penny Coin",odds:1,tier:"Common",kind:"BASE"},
     {name:"Dalgona Coin",odds:2,tier:"Common",kind:"BASE"},
@@ -427,6 +435,9 @@ const COLLECTIONS = [
     category: "Game Information",
     type: "cards",
     description: "Weather events, their chances and obtainable drops.",
+    creditDisplay: "DVI",
+    creditUsername: "lollyzal",
+
     cards: [
       { title: "Fog", chance: "1 in 500", percentage: "0.2%", description: "", image: "", drops: ["Suspicious Slime Coin", "Vault Coin", "Red Rose Coin"] },
       { title: "Rain", chance: "1 in 750", percentage: "0.133%", description: "", image: "", drops: ["Titanic Clover Coin", "Doubloon Coin", "Overgrown Rose Coin", "Viral Utopia Coin"] },
@@ -493,6 +504,12 @@ function openCollection(id){
   $("#collectionTitle").textContent=currentCollection.title;
   $("#collectionDescription").textContent=currentCollection.description||"";
   $("#collectionTypeLabel").textContent=currentCollection.category||"Community collection";
+  const creditText=currentCollection.creditDisplay&&currentCollection.creditUsername
+    ?`${currentCollection.creditDisplay} (${currentCollection.creditUsername})`
+    :currentCollection.creditDisplay||currentCollection.creditUsername||"";
+  const creditBox=$("#collectionCredit");
+  creditBox.textContent=creditText?`Credit: ${creditText}`:"";
+  creditBox.classList.toggle("show",!!creditText);
   $("#entrySearch").value="";
 
   if(currentCollection.type==="essay"){
@@ -633,6 +650,7 @@ function openArticle(c){
   $("#articleTitle").textContent=c.title;
   $("#articleDate").textContent=c.date||"";
   const body=$("#articleBody");
+
 
   body.innerHTML=(c.content||c.paragraphs||[]).map(item=>{
     if(typeof item==="string")return `<p>${esc(item)}</p>`;
